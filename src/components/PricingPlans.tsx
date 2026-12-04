@@ -153,7 +153,7 @@ export const PricingPlans: React.FC<PricingPlansProps> = ({
               >
                 <span>연간 결제</span>
                 <span className="bg-[#f05a22] text-white text-[9px] px-1.5 py-0.2 rounded-full font-black">
-                  15% OFF
+                  최대 16% OFF
                 </span>
               </button>
             </div>
@@ -165,10 +165,12 @@ export const PricingPlans: React.FC<PricingPlansProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch animate-fade-in">
             {PRICING_PLANS.map((plan) => {
               const isPro = plan.isPopular;
-              const price =
-                billingCycle === 'annual' && plan.annualPricePerMonth
-                  ? plan.annualPricePerMonth
-                  : plan.monthlyPrice;
+              // 연간 결제는 실제로 결제하는 총액을 크게 보여 준다 (12로 안 나눠떨어지는 금액도 있음)
+              const annualTotal = plan.annualPrice ?? (plan.annualPricePerMonth ? plan.annualPricePerMonth * 12 : null);
+              const isAnnual = billingCycle === 'annual' && !!annualTotal;
+              const price = isAnnual ? annualTotal : plan.monthlyPrice;
+              const unit = isAnnual ? '/ 년' : '/ 월';
+              const perMonthNote = isAnnual && annualTotal ? `월 ${Math.round(annualTotal / 12).toLocaleString()}원 꼴 · 12개월 한 번에 결제` : null;
 
               if (isPro) {
                 return (
@@ -186,12 +188,13 @@ export const PricingPlans: React.FC<PricingPlansProps> = ({
                       </div>
                       <div className="text-xs text-gray-300 mb-3">{plan.subtitle}</div>
 
-                      <div className="flex items-baseline gap-1 mb-4">
+                      <div className={`flex items-baseline gap-1 ${perMonthNote ? 'mb-1' : 'mb-4'}`}>
                         <span className="text-3xl font-black text-white">
                           ₩{price?.toLocaleString()}
                         </span>
-                        <span className="text-xs text-gray-400">/ 월</span>
+                        <span className="text-xs text-gray-400">{unit}</span>
                       </div>
+                      {perMonthNote && <p className="text-[11px] text-gray-400 mb-4">{perMonthNote}</p>}
 
                       <ul className="space-y-2.5 text-xs text-gray-200 mb-6">
                         {plan.features.map((feat, i) => (
@@ -229,18 +232,19 @@ export const PricingPlans: React.FC<PricingPlansProps> = ({
                     <div className="text-xs font-bold text-gray-500 uppercase mb-1">{plan.name}</div>
                     <div className="text-xs text-gray-400 mb-3">{plan.subtitle}</div>
 
-                    <div className="flex items-baseline gap-1 mb-4">
+                    <div className={`flex items-baseline gap-1 ${perMonthNote ? 'mb-1' : 'mb-4'}`}>
                       {price ? (
                         <>
                           <span className="text-2xl font-black text-[#0f2439]">
                             ₩{price.toLocaleString()}
                           </span>
-                          <span className="text-xs text-gray-400">/ 월</span>
+                          <span className="text-xs text-gray-400">{unit}</span>
                         </>
                       ) : (
                         <span className="text-xl font-black text-[#0f2439]">{plan.priceDisplay}</span>
                       )}
                     </div>
+                    {perMonthNote && <p className="text-[11px] text-gray-400 mb-4">{perMonthNote}</p>}
 
                     <ul className="space-y-2 text-xs text-gray-600 mb-6">
                       {plan.features.map((feat, i) => (

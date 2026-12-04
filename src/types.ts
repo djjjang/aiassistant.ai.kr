@@ -89,6 +89,7 @@ export interface PricingPlan {
   subtitle: string;
   monthlyPrice: number | null;
   annualPricePerMonth: number | null;
+  annualPrice?: number | null; // 연간 결제 총액(원). 화면·결제 금액은 이 값 기준
   priceDisplay?: string;
   isPopular?: boolean;
   features: string[];

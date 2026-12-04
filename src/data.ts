@@ -1996,6 +1996,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     subtitle: '1인 창업가 및 초기 스타트업',
     monthlyPrice: 300000,
     annualPricePerMonth: 255000,
+    annualPrice: 3060000,
     features: [
       '월 15건까지 요청 가능 (1건 기준은 상담 때 안내)',
       'PPT 제작, 계약서 검토, 배너 디자인 등',
@@ -2011,7 +2012,8 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: 'BUSINESS PRO',
     subtitle: '업무 효율 극대화가 필요한 중소기업',
     monthlyPrice: 500000,
-    annualPricePerMonth: 425000,
+    annualPricePerMonth: 415833, // 4,990,000 ÷ 12 (참고용)
+    annualPrice: 4990000, // 2026-12-04 카이: 카드사 심사 위해 500만 원 이하로
     isPopular: true,
     features: [
       '요청은 몇 건이든 접수 · 작업은 한 번에 2건씩 순서대로',
