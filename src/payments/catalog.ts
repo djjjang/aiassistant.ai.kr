@@ -36,7 +36,7 @@ export const CATALOG: Record<string, CatalogItem> = {
   pro_annual: {
     id: 'pro_annual',
     name: 'AI비서 비즈니스 프로 12개월',
-    amount: 5100000,
+    amount: 4990000, // 2026-12-04 카이: 500만 원 이하로 (카드사 심사)
     kind: 'plan',
     period: '결제일부터 12개월'
   },
