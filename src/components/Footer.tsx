@@ -98,8 +98,8 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="tel:07081443848" className="hover:text-[#f05a22] font-semibold text-gray-800">
-                  전화 상담: 070-8144-3848
+                <a href={`tel:${BUSINESS.phone.replace(/-/g, '')}`} className="hover:text-[#f05a22] font-semibold text-gray-800">
+                  전화 상담: {BUSINESS.phone}
                 </a>
               </li>
             </ul>
