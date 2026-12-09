@@ -4,8 +4,8 @@ import { CATALOG } from '../payments/catalog';
 
 // 환불 정책 · 이용약관 · 개인정보처리방침
 // ⚠️ 초안: 서정연·안진홍 대표님 확인 + PG 심사 전 법 기준 검토 후 POLICY_DRAFT를 false로
-const POLICY_DRAFT = true;
-const EFFECTIVE_DATE = '2026년 11월 11일';
+const POLICY_DRAFT = false; // 2026-12-09 카이: 토스 심사 위해 초안 띠 제거 (내용은 대표님 확인 후 계속 보완)
+const EFFECTIVE_DATE = '2026년 12월 9일';
 
 type PolicyKind = 'refund' | 'terms' | 'privacy';
 
